@@ -17,6 +17,8 @@ in
         self.nixosModules.nushell
         self.nixosModules.starship
         self.nixosModules.eza
+        self.nixosModules.bat
+        self.nixosModules.compression
         self.nixosModules.docker
         self.nixosModules.fonts
         self.nixosModules.retroarch
@@ -30,6 +32,7 @@ in
         self.nixosModules.cli
         self.nixosModules.gaming
         self.nixosModules.media
+        self.nixosModules.soundboard
         self.nixosModules.desktop
         self.nixosModules.nh
         self.nixosModules.topology

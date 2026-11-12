@@ -22,6 +22,9 @@ _: {
       gnome-connections
       gnome-clocks
       simple-scan # gnome document scanner
+      baobab # gnome disk usage analyzer
     ];
+
+    environment.systemPackages = [ pkgs.disktree ];
   };
 }

@@ -147,6 +147,13 @@ in
         extraInputs = [ pkgs.vesktop ];
       };
 
+      # Own app-id so the toggle can tell it apart from other ghostty windows
+      claudeAppId = "ghostty.claude";
+      claudeToggle = mkAppWorkspaceToggle {
+        appId = claudeAppId;
+        spawnCmd = "${ghosttyExe} --class=${claudeAppId} -e ${lib.getExe pkgs.claude-code}";
+      };
+
       # New windows open full-width; halve the focused column, then halve the
       # new terminal once niri focuses it.
       splitTerminal = pkgs.writeShellApplication {
@@ -206,6 +213,7 @@ in
         "Print".spawn-sh = noctalia "screenshot-region";
         "Mod+O".spawn-sh = lib.getExe obsidianToggle;
         "Mod+Shift+O".spawn-sh = lib.getExe vesktopToggle;
+        "Mod+Grave".spawn-sh = lib.getExe claudeToggle;
         "Mod+Space".spawn-sh = noctalia "panel-toggle launcher";
         "Mod+F".fullscreen-window = [ ];
 
@@ -324,6 +332,7 @@ in
         "Mod+Shift+Equal" = "double window height";
         "Mod+O" = "toggle obsidian";
         "Mod+Shift+O" = "toggle vesktop";
+        "Mod+Grave" = "toggle claude";
         "Mod+Space" = "open launcher";
         "Mod+Shift+B" = "browser";
         "Mod+Shift+N" = "editor";
@@ -444,6 +453,10 @@ in
             {
               # Vesktop's .desktop entry lists StartupWMClass=Vesktop
               matches = [ { app-id = "^[Vv]esktop$"; } ];
+              open-on-workspace = appsWorkspace;
+            }
+            {
+              matches = [ { app-id = "^ghostty\\.claude$"; } ];
               open-on-workspace = appsWorkspace;
             }
             {
