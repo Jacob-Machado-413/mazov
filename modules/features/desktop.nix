@@ -26,6 +26,9 @@
           theme = "noctalia";
           background-opacity = "0.9";
           confirm-close-surface = false;
+          # Resolved from PATH to pick up the nushell-wrapped zellij from cli.nix;
+          # `-e` launches bypass it.
+          command = "zellij";
           keybind = [ "ctrl+enter=unbind" ];
         };
       };

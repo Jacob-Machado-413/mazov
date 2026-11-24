@@ -12,7 +12,11 @@ in
 {
   # Tracks played into the "Soundboard" sink are mixed with the mic into the
   # "Soundboard Mic" source, which is what Discord should use as its input.
+  # The mic is taken from EasyEffects, so it has to be running.
   flake.nixosModules.soundboard = { pkgs, ... }: {
+    # Mic noise suppression and gating are set up live in its GUI.
+    environment.systemPackages = [ pkgs.easyeffects ];
+
     services.pipewire.extraConfig.pipewire."90-soundboard" = {
       "context.objects" = [
         {
@@ -46,31 +50,21 @@ in
             "audio.position" = stereo;
           };
         })
-        # Default mic into the mix, through DeepFilterNet so only the voice is
-        # cleaned. Making "Soundboard Mic" the system default source would
-        # loop it into itself.
-        {
-          name = "libpipewire-module-filter-chain";
-          args = {
-            "node.description" = "Mic to Soundboard Mic";
-            "filter.graph".nodes = [
-              {
-                type = "ladspa";
-                name = "deepfilter";
-                plugin = "${pkgs.deepfilternet}/lib/ladspa/libdeep_filter_ladspa.so";
-                label = "deep_filter_mono";
-                control."Attenuation Limit (dB)" = 90;
-              }
-            ];
-            "audio.position" = [ "MONO" ];
-            "capture.props"."node.name" = "soundboard_micfeed_capture";
-            "playback.props" = {
-              "node.name" = "soundboard_micfeed_playback";
-              "target.object" = "soundboard_mix";
-              "node.dont-reconnect" = true;
-            };
+        # The mic, after EasyEffects' input effects, into the mix. Making
+        # "Soundboard Mic" the system default source would loop it into itself.
+        (loopback {
+          "node.description" = "Mic to Soundboard Mic";
+          "capture.props" = {
+            "node.name" = "soundboard_micfeed_capture";
+            "target.object" = "easyeffects_source";
+            "node.dont-reconnect" = true;
           };
-        }
+          "playback.props" = {
+            "node.name" = "soundboard_micfeed_playback";
+            "target.object" = "soundboard_mix";
+            "node.dont-reconnect" = true;
+          };
+        })
         (loopback {
           "node.description" = "Soundboard to Soundboard Mic";
           "capture.props" = {

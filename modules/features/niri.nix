@@ -480,8 +480,8 @@ in
                 }
               ];
               open-floating = true;
-              default-column-width.fixed = 640;
-              default-window-height.fixed = 360;
+              default-column-width.fixed = 800;
+              default-window-height.fixed = 450;
             }
           ];
 

@@ -7,7 +7,7 @@ _: {
       fd
       tldr
       yazi
-      zellij
+      serpl
       fastfetch
       unimatrix
       nix-search-tv

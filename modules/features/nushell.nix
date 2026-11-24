@@ -13,6 +13,14 @@ _: {
         (pkgs.writeTextDir "share/nushell/vendor/autoload/settings.nu" ''
           $env.config.show_banner = false
           $env.config.buffer_editor = "nvim"
+          $env.config.history.file_format = "sqlite"
+          $env.config.history.sync_on_enter = true
+          $env.config.edit_mode = "helix"
+          $env.config.cursor_shape.helix_insert = "line"
+          $env.config.cursor_shape.helix_normal = "block"
+          $env.config.cursor_shape.helix_select = "underscore"
+          $env.PROMPT_INDICATOR_VI_INSERT = "> "
+          $env.PROMPT_INDICATOR_VI_NORMAL = "$ "
         '')
 
         (pkgs.writeTextDir "share/nushell/vendor/autoload/aliases.nu" ''

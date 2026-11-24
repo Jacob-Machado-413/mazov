@@ -27,6 +27,8 @@ in
         self.nixosModules.webapps
         self.nixosModules.direnv
         self.nixosModules.nixvim
+        self.nixosModules.helix
+        self.nixosModules.zellij
         self.nixosModules.zen
         self.nixosModules.dev
         self.nixosModules.cli
@@ -36,6 +38,7 @@ in
         self.nixosModules.desktop
         self.nixosModules.nh
         self.nixosModules.topology
+        self.nixosModules.remoteAccess
       ];
 
       programs.noctalia = {

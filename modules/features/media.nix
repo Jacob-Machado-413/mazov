@@ -3,6 +3,7 @@ _: {
     environment.systemPackages = with pkgs; [
       audacity
       obs-studio
+      aseprite
       spotify
       # calibre
     ];
